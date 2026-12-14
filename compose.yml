@@ -1,0 +1,35 @@
+services:
+
+  api:
+    build: ./api
+    ports:
+      - "3001:3000"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=supersecret
+      - DB_DATABASE=postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_network
+
+  postgres:
+    image: postgres:19
+    environment:
+      POSTGRES_PASSWORD: supersecret
+    # ports:
+    #   - "5432:5432" Needed to use dbeaver or pgadmin
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge

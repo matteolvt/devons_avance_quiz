@@ -6,8 +6,12 @@ const database = process.env.DB_PATH || "./data/quiz.db";
 mkdirSync(dirname(database), { recursive: true });
 
 export const AppDataSource = new DataSource({
-  type: "better-sqlite3",
-  database,
+  type: "postgres",
+  host: process.env.DB_HOST || "postgres",
+  port: parseInt(process.env.DB_PORT || "5432", 10),
+  username: process.env.DB_USERNAME || "postgres",
+  password: process.env.DB_PASSWORD || "supersecret",
+  database: process.env.DB_NAME || "postgres",
   synchronize: true,
   logging: true,
   entities: ["src/entities/**/*.{ts,js}"],

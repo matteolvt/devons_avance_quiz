@@ -12,6 +12,12 @@ async function main() {
 
   const app = express();
 
+  app.get("/coucou", (req, res) => {
+    res.send("coucou");
+  });
+
+  app.get("/test", (_, res) => res.json({ message: "test" }));
+
   app.get("/", (req, res) => {
     res.send("Hello World!");
   });
