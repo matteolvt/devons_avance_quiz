@@ -40,8 +40,9 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
             type=ref,event=branch
-            type=sha,prefix=
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
